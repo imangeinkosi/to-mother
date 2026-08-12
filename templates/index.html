@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mom ❤️</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span>
+  </div>
+
+  <main class="card" id="app">
+    <section class="screen active" id="welcome">
+      <div class="flower">🌷</div>
+      <p class="tiny">A little something made just for you</p>
+      <h1>WELCOME</h1>
+      <p class="subtitle">Mom, I have a few little questions for you...</p>
+      <button class="primary" onclick="startJourney()">START 💕</button>
+    </section>
+
+    <section class="screen" id="question">
+      <p class="progress" id="progress"></p>
+      <div class="flower small">🌸</div>
+      <h2 id="questionText"></h2>
+      <p class="hint">Choose honestly... there is no wrong answer. ❤️</p>
+      <div class="choices">
+        <button class="choice yes" onclick="answer('yes')">YES</button>
+        <button class="choice no" onclick="answer('no')">NO</button>
+      </div>
+    </section>
+
+    <section class="screen" id="note">
+      <div class="flower">💐</div>
+      <p class="tiny">A little note for you</p>
+      <h2 id="noteTitle"></h2>
+      <p class="noteText" id="noteText"></p>
+      <button class="primary" onclick="nextQuestion()">CONTINUE 💗</button>
+    </section>
+
+    <section class="screen" id="ending">
+      <div class="flower">❤️</div>
+      <p class="tiny">For the best parent</p>
+      <h2>FOR MY MOM</h2>
+      <p class="finalText">
+        Mama, i hope le surprise nyana yam ifudumeze imini yakho. Zinto ebekumele ndizithetha everyday ezi.
+        You're the best parent one could ask for. Ndibulela every sacrifice, every piece of advice, every hug,
+        every prayer, every little thing you do, nezi zilityalwayo. You have loved me through every version of
+        myself, ndisezo tshintsha I know uzobe usekhona. I love you more than I can put into words.
+        I love you MaMche, Nokwindla.
+      </p>
+      <div class="divider">✿ ✿ ✿</div>
+      <h3>BYE FOR NOW, I ENJOY BEING YOUR BABY</h3>
+      <p class="signature">With all my love ❤️</p>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        text: "Do you know how much I love you?",
+        note: "Even though ndingakuxeleli everyday, I love you a lot. I know kudala ndakwenza into ezibuhlungu, ndibethwa kungazi. Ndiyazama."
+      },
+      {
+        text: "Do you know how much I appreciate everything you do for me?",
+        note: "I appreciate zonke into ondenzela zona, ingathi ndicela kaninzi ngoba akho apho ndingacela khona. I'm only comfortable ukucela kuwe ngoba asokuze undidanise. It's not nice ukufaka ekoneni. I appreciate indlela ondizamela ngayo."
+      },
+      {
+        text: "Do you think you have spoiled me a little bit?",
+        note: "Maybe you have... kodwa akhonto ndingayitshintsha ngalonto. You are the greatest gift endinayo apha ebomini"
+      },
+      {
+        text: "Do you know that you are one of my safest places?",
+        note: "Uthetha inyani, you can be a difficult person kodwa ubuyela kuwe warms my soul. Ukubona ndithethe nawe makes my days feel lighter."
+      },
+      {
+        text: "Do you know that I remember the little things you have done for me?",
+        note: "I may not mention every memory, but so many of them have stayed with me. Your kindness has shaped more of my life than you probably realise."
+      },
+      {
+        text: "Would you choose to be my mother all over again? 🥹",
+        note: "Because if I could choose too, I would choose you oko. I wouldn't trade being your child for anything."
+      },
+      {
+        text: "Do you know that I am proud to call you my mother?",
+        note: "Ndiyazingca. You have taught me strength, love, patience and so much more. I see indlela onokwenza nantoni for intsana zakho. Ubugeza nokusa endakwenzayo awuzange undincame. Ngoba wena ubumazi lomntu ndizoba nguye ndingekazi mna. I hope you know how special you are to me."
+      },
+      {
+        text: "Do you know that you will always be important to me, no matter how old I get?",
+        note: "Ukhula akutshintshi nto. I may grow older, but I will never outgrow needing your love. Ndisazo mane ndiku fownela into engekhoyo, ndifuna nje undithethise, ndive your voice. Ndisazomane ndikubalisela amaphupha endinawo, ndifuna mhla amanye afezeka uze uthi \"Wayetshilo\". Xa intliziyo isindo ndisazo balekela kuwe."
+      }
+    ];
+
+    let current = 0;
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startJourney() {
+      current = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = questions[current];
+      document.getElementById("progress").textContent =
+        `QUESTION ${current + 1} OF ${questions.length}`;
+      document.getElementById("questionText").textContent = q.text;
+      showScreen("question");
+    }
+
+    function answer(choice) {
+      const q = questions[current];
+      document.getElementById("noteTitle").textContent =
+        choice === "yes" ? "I'M GLAD YOU SAID YES 💕" : "THAT'S OKAY 💕";
+      document.getElementById("noteText").textContent = q.note;
+      showScreen("note");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        showScreen("ending");
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      const symbols = ["♥", "♡", "🌸", "🌷", "✨"];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDelay = Math.random() * 1.5 + "s";
+        piece.style.fontSize = (14 + Math.random() * 18) + "px";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+  </script>
+</body>
+</html>
